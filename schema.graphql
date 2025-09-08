@@ -8,6 +8,7 @@ type Property @entity(immutable: true) {
   dataHash: String!
   dataContent: String
   label: String
+  ipfsStatus: String # "SUCCESS", "TIMEOUT", "INVALID_CID"
   county: String  # Extracted from propertyHash IPFS chain
   timestamp: BigInt!
   blockNumber: BigInt!
@@ -63,11 +64,12 @@ type SubmitterCountyLabelPair @entity(immutable: true) {
 }
 
 type SubmitterCountyCounter @entity(immutable: false) {
-  id: ID! # submitter address
+  id: ID! # Format: "submitter-label"
   submitter: String!
-  uniqueCounties: [String!]! # Array of county names mined
-  uniqueCountyCount: Int! # Count of unique counties
-  totalPropertiesMined: Int! # Total properties across all counties
+  label: String # "County", "Seed", etc.
+  uniqueCounties: [String!]! # Array of county names mined for this label
+  uniqueCountyCount: Int! # Count of unique counties for this label
+  totalPropertiesMined: Int! # Unique properties mined across all counties for this label
   lastActivityTimestamp: BigInt! # For "Last Block" column
   lastActivityBlockNumber: BigInt!
   propertiesPerSecond: BigDecimal! # Mining speed - properties per second
@@ -89,4 +91,17 @@ type CountyCounter @entity(immutable: false) {
   id: ID! # county name  
   county: String!
   uniquePropertiesCount: Int! # Total unique properties in this county
+}
+
+# IPFS Content availability tracking
+type IPFSContentStatus @entity(immutable: false) {
+  id: ID! # CID
+  cid: String!
+  status: String! # "SUCCESS", "TIMEOUT", "INVALID_CID"
+  successCount: Int!
+  timeoutCount: Int!
+  lastAttemptTimestamp: BigInt!
+  lastSuccessTimestamp: BigInt
+  contentLength: Int
+  firstSeenTimestamp: BigInt!
 }

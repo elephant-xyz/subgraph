@@ -2,8 +2,12 @@ specVersion: 0.0.5
 features:
   - ipfsOnEthereumContracts
   - nonFatalErrors
+  - grafting
 schema:
   file: ./schema.graphql
+graft:
+  base: QmdsqFnSqxDKzDdAaqXrKyrWrZtCRJQ4mRJfbub8y5nUrm # Replace with your old subgraph's deployment ID
+  block: 76131000 # Replace with recent block number from old subgraph
 dataSources:
   - kind: ethereum
     name: PropertyDataConsensus
@@ -11,7 +15,7 @@ dataSources:
     source:
       address: "0x525E59e4DE2B51f52B9e30745a513E407652AB7c"
       abi: PropertyDataConsensus
-      startBlock: 74325962
+      startBlock: 76002834
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.7
